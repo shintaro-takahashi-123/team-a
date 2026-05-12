@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>自動販売機風人物紹介</title>
+</head>
+<body>
+
+    <div>
+        <h2>投入金額: <span id="monitor">0</span> 円</h2>
+        <button id="btn-refund">返金レバー（リセット）</button>
+    </div>
+
+    <div id="product-container">
+        </div>
+
+    <hr>
+
+    <div id="coin-area">
+        <h3>硬貨投入</h3>
+        <button class="btn-coin" data-amount="10">10円</button>
+        <button class="btn-coin" data-amount="50">50円</button>
+        <button class="btn-coin" data-amount="100">100円</button>
+    </div>
+
+    <div id="result-modal" style="display: none; border: 2px solid black; padding: 20px; margin-top: 20px;">
+        <h3 id="modal-name">名前</h3>
+        <p>画像パス: <span id="modal-image"></span></p> <p>音声パス: <span id="modal-audio"></span></p> <p><a href="#" id="modal-link" target="_blank">自己紹介サイトへ</a></p>
+        <button id="btn-close-modal">閉じる</button>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

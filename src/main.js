@@ -1,0 +1,129 @@
+// main.js
+let totalAmount = 0;
+const MAX_AMOUNT = 9990;
+
+// DOM要素の取得
+const monitor = document.getElementById('monitor');
+const productContainer = document.getElementById('product-container');
+const btnRefund = document.getElementById('btn-refund');
+const coinButtons = document.querySelectorAll('.btn-coin');
+const resultModal = document.getElementById('result-modal');
+const btnCloseModal = document.getElementById('btn-close-modal');
+
+// 初期化（APIから商品リストを取得してボタンを生成）
+async function initVendingMachine() {
+    try {
+        const response = await fetch('api_init.php');
+        const products = await response.json();
+        
+        productContainer.innerHTML = ''; // コンテナをクリア
+
+        products.forEach(product => {
+            // ボタン要素の作成
+            const btn = document.createElement('button');
+            const colorText = product.color === 0 ? '青(つめた〜い)' : '赤(あたたか〜い)';
+            
+            btn.innerHTML = `${colorText}<br>￥${product.price}`;
+            btn.className = 'btn-product';
+            btn.dataset.id = product.product_id;
+            btn.dataset.price = product.price;
+            btn.disabled = true; // 初期状態は押せない（ランプ消灯）
+
+            // 商品ボタンクリック時のイベント
+            btn.addEventListener('click', () => purchaseProduct(product.product_id, product.price));
+
+            productContainer.appendChild(btn);
+        });
+    } catch (error) {
+        console.error('初期データの取得に失敗しました:', error);
+    }
+}
+
+// 金額の加算処理
+function addMoney(amount) {
+    if (totalAmount + amount <= MAX_AMOUNT) {
+        totalAmount += amount;
+    } else {
+        totalAmount = MAX_AMOUNT; // 9990円でカンスト
+    }
+    updateMonitor();
+    updateProductButtons();
+}
+
+// モニタの更新
+function updateMonitor() {
+    monitor.textContent = totalAmount;
+}
+
+// 商品ボタンの購入可否（ランプ点灯）の更新
+function updateProductButtons() {
+    const productButtons = document.querySelectorAll('.btn-product');
+    productButtons.forEach(btn => {
+        const price = parseInt(btn.dataset.price, 10);
+        // 投入金額が価格以上ならボタンを有効化（クリック可能に）
+        if (totalAmount >= price) {
+            btn.disabled = false;
+        } else {
+            btn.disabled = true;
+        }
+    });
+}
+
+// 購入処理（APIへ通信）
+async function purchaseProduct(productId, price) {
+    try {
+        const response = await fetch('api_purchase.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId })
+        });
+        const result = await response.json();
+
+        if (result.success) {
+            // 金額を減算（実際の自販機の挙動。リセットしたい場合は totalAmount = 0; にする）
+            totalAmount -= price;
+            updateMonitor();
+            updateProductButtons();
+
+            // モーダルにデータを流し込んで表示
+            showModal(result.data);
+        } else {
+            alert('エラーが発生しました: ' + result.error);
+        }
+    } catch (error) {
+        console.error('購入処理に失敗しました:', error);
+    }
+}
+
+// モーダルの表示
+function showModal(characterData) {
+    document.getElementById('modal-name').textContent = characterData.name;
+    document.getElementById('modal-image').textContent = characterData.image_path; 
+    document.getElementById('modal-audio').textContent = characterData.audio_path; 
+    document.getElementById('modal-link').href = characterData.profile_link;
+    
+    resultModal.style.display = 'block';
+}
+
+// モーダルを閉じる
+btnCloseModal.addEventListener('click', () => {
+    resultModal.style.display = 'none';
+});
+
+// 硬貨ボタンのイベントリスナー登録
+coinButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        const amount = parseInt(e.target.dataset.amount, 10);
+        addMoney(amount);
+    });
+});
+
+// 返金レバー（リセット）のイベント
+btnRefund.addEventListener('click', () => {
+    totalAmount = 0;
+    updateMonitor();
+    updateProductButtons();
+});
+
+// 画面読み込み時に実行
+initVendingMachine();
