@@ -28,8 +28,8 @@ CREATE TABLE products (
 -- 1. charactersテーブルへのテストデータ（10件）
 INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
 ('シークレット人物 (URA)', 'images/ura.png', 'audio/ura.mp3', 'https://example.com/ura'),
-('鈴木 一郎', 'images/suzuki.png', 'audio/suzuki.mp3', 'https://example.com/suzuki'),
-('佐藤 花子', 'images/sato.png', 'audio/sato.mp3', 'https://example.com/sato'),
+('高橋 伸太郎', 'images/suzuki.png', 'audio/suzuki.mp3',  '最近はSF映画にはまっています。中でも「メッセージ」は、宇宙人との交渉、異言語の謎めかしさがとても面白かったです。', 'https://example.com/suzuki'),
+('新屋敷 稔', 'images/sato.png', 'audio/sato.mp3', 'https://example.com/sato'),
 ('田中 太郎', 'images/tanaka.png', 'audio/tanaka.mp3', 'https://example.com/tanaka'),
 ('伊藤 美咲', 'images/ito.png', 'audio/ito.mp3', 'https://example.com/ito'),
 ('渡辺 健太', 'images/watanabe.png', 'audio/watanabe.mp3', 'https://example.com/watanabe'),
