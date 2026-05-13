@@ -13,34 +13,29 @@
         <div class="vending-machine">
             
             <div class="glass-window">
-                <div class="glass-reflection"></div> <div id="product-container" class="product-grid">
+                <div class="glass-reflection"></div>
+                <div id="product-container" class="product-grid">
                     </div>
             </div>
 
             <div class="middle-section">
-                <div class="ad-panel">
-                    <div class="ad-content">
-                        <strong>自動販売機風<br>人物紹介</strong><br>
-                        <span>ボタンを押してね</span>
+                <div class="ad-space">
                     </div>
-                </div>
-
+                
                 <div class="control-panel">
                     <div class="monitor-wrapper">
                         <div class="monitor-screen">
                             <div class="monitor-bg-digits">8888</div>
-                            <div class="monitor-display">
-                                <span id="monitor">0</span>
-                            </div>
+                            <div class="monitor-display"><span id="monitor">0</span></div>
                         </div>
                     </div>
                     <div class="hardware-details">
-                        <div class="coin-slot-bg">
-                            <div class="coin-slot"></div>
-                        </div>
+                        <div class="coin-slot-bg"><div class="coin-slot"></div></div>
+                        <button id="btn-refund" class="btn-refund-real">返却</button>
+                    </div>
+                    <div class="bill-acceptor-wrapper">
                         <div class="bill-acceptor"></div>
                     </div>
-                    <button id="btn-refund" class="btn-refund-real">返却</button>
                 </div>
             </div>
 
@@ -56,7 +51,6 @@
             </div>
         </div>
     </div>
-
     <div id="coin-area" class="coin-area">
         <div class="coin-buttons">
             <button class="btn-coin" data-amount="10">10円</button>

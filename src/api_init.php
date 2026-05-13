@@ -9,8 +9,7 @@ try {
     $uraItem = $stmtUra->fetch();
 
     // 通常枠をランダムに7件取得
-    $stmtNormal = $pdo->query("SELECT p.id as product_id, p.color, p.price FROM products p WHERE p.is_ura = 0 ORDER BY RAND() LIMIT 7");
-    $normalItems = $stmtNormal->fetchAll();
+    $stmtNormal = $pdo->query("SELECT p.id as product_id, p.color, p.price FROM products p WHERE p.is_ura = 0 ORDER BY RAND() LIMIT 13");    $normalItems = $stmtNormal->fetchAll();
 
     // 配列をマージ
     $products = array_merge([$uraItem], $normalItems);
