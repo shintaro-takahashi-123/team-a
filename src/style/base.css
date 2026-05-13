@@ -1,18 +1,310 @@
-#coin-area {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  border: 2px solid #333;
-  background-color: #f9f9f9;
-  padding: 20px;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  gap: 20px;
+@charset "UTF-8";
+/* =========================================
+   自販機本体（画像ベースの比率と色）
+========================================= */
+.vending-machine-wrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
 }
 
-#coin-area button {
-  padding: 10px 20px;
-  flex-shrink: 0;
+.vending-machine {
+    width: 480px; /* 実機の縦長な比率を再現 */
+    background-color: #e3decb; /* イラストのベージュ色 */
+    border: 2px solid #b8b3a0;
+    border-radius: 8px 8px 0 0;
+    padding: 15px;
+    box-shadow: 
+        inset -5px -5px 15px rgba(0,0,0,0.1),
+        inset 5px 5px 15px rgba(255,255,255,0.5),
+        0 15px 30px rgba(0,0,0,0.3);
+    position: relative;
 }
+
+/* --- 上部：ガラス窓とディスプレイ --- */
+.glass-window {
+    background-color: #1a1a1a; /* 庫内の暗さ */
+    border: 4px solid #a09d90;
+    border-radius: 8px;
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.8);
+    margin-bottom: 15px;
+}
+
+/* ガラスの斜め反射エフェクト */
+.glass-reflection {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 商品グリッド（棚） */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    height: 100%;
+    padding: 30px 15px 15px;
+    box-sizing: border-box;
+}
+
+/* --- 商品ボタン本体（ダミー商品＋ボタン） --- */
+.btn-product {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+}
+
+/* CSSで描くダミーの缶/ボトル（ボタンの上に配置） */
+.btn-product::before {
+    content: '';
+    position: absolute;
+    bottom: 50px; /* ボタンの真上に配置 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 80px;
+    border-radius: 5px 5px 2px 2px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    transition: all 0.2s;
+}
+
+/* URA枠（青）のダミー商品デザイン */
+.btn-product.color-blue::before {
+    background: linear-gradient(to right, #2980b9, #6dd5ed, #2980b9);
+}
+/* 通常枠（赤）のダミー商品デザイン */
+.btn-product.color-red::before {
+    background: linear-gradient(to right, #c0392b, #ff7e5f, #c0392b);
+}
+
+/* ボタンの物理的なパーツ */
+.btn-product::after {
+    content: attr(data-price) "円"; /* data-price属性から金額を取得して表示 */
+    position: absolute;
+    bottom: 10px;
+    width: 60px;
+    height: 30px;
+    background-color: #eee;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    box-shadow: 0 3px 0 #999;
+}
+
+/* ボタンのランプ（赤/青のライン） */
+.btn-product.color-blue::after { border-bottom: 4px solid #3498db; }
+.btn-product.color-red::after { border-bottom: 4px solid #e74c3c; }
+
+/* 購入不可（非活性）時のスタイル */
+.btn-product:disabled::before { filter: grayscale(80%) brightness(50%); }
+.btn-product:disabled::after { background-color: #555; color: #888; box-shadow: none; border-color: #444; }
+
+/* 購入可能時のホバー＆クリックアクション */
+.btn-product:not(:disabled) { cursor: pointer; }
+.btn-product:not(:disabled)::after {
+    background-color: #fff;
+    box-shadow: 0 3px 0 #999, 0 0 10px rgba(255,255,100,0.8); /* ランプ点灯 */
+}
+.btn-product:not(:disabled):active::after {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #999, 0 0 5px rgba(255,255,100,0.8);
+}
+
+/* 棚板のライン */
+.product-grid {
+    background-image: linear-gradient(transparent 48%, #555 48%, #333 50%, transparent 50%);
+    background-size: 100% 50%; /* 2段の棚 */
+}
+
+/* --- 中部：ポスターと操作パネル --- */
+.middle-section {
+    display: flex;
+    height: 180px;
+    gap: 15px;
+}
+
+/* 左側：ポスター */
+.ad-panel {
+    flex: 1;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #555;
+}
+
+/* 右側：操作パネル */
+.control-panel {
+    width: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- デジタルモニタのベース --- */
+.monitor-wrapper {
+    background-color: #000000; /* ベゼルの外枠 */
+    padding: 8px;
+    border-radius: 4px;
+    border: 3px inset #555;
+    width: 100px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+}
+
+.monitor-screen {
+    position: relative;
+    background-color: #050000; /* 液晶画面の深い黒 */
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 8px;
+    overflow: hidden;
+    border: 1px solid #222;
+}
+
+/* 消灯しているセグメントの影（8888） */
+.monitor-bg-digits {
+    position: absolute;
+    right: 8px;
+    color: #200;
+    font-family: 'DSEG7', monospace; /* ここを変更 */
+    font-size: 32px;
+    letter-spacing: 2px;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+/* 実際に点灯する赤い数字 */
+.monitor-display {
+    position: relative;
+    z-index: 2;
+    color: #ff0000; 
+    font-family: 'DSEG7', monospace; /* ここを変更 */
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-shadow: 
+        0 0 10px rgba(255, 0, 0, 0.8),
+        0 0 20px rgba(255, 0, 0, 0.4);
+    text-align: right;
+}
+/* 単位（円）などの小さなラベルを付ける場合 */
+.monitor-display::after {
+    content: '';
+    font-size: 10px;
+    margin-left: 2px;
+    vertical-align: bottom;
+}
+/* 硬貨・紙幣投入口（ダミー装飾） */
+.hardware-details {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+}
+.coin-slot-bg {
+    width: 30px; height: 40px;
+    background: #ccc;
+    border-radius: 3px;
+    border: 1px solid #999;
+    display: flex; justify-content: center; align-items: center;
+}
+.coin-slot {
+    width: 4px; height: 20px; background: #000; border-radius: 2px;
+}
+.bill-acceptor {
+    width: 45px; height: 40px;
+    background: #333;
+    border-radius: 3px;
+    border: 2px inset #111;
+    position: relative;
+}
+.bill-acceptor::after {
+    content: ''; position: absolute;
+    top: 50%; left: 5px; right: 5px; height: 3px;
+    background: #000; transform: translateY(-50%);
+}
+
+/* 返却レバー */
+.btn-refund-real {
+    width: 60px; height: 30px;
+    background: #555; color: #fff;
+    border: 2px solid #333; border-radius: 15px;
+    font-size: 12px; cursor: pointer;
+    box-shadow: 0 4px 0 #222;
+}
+.btn-refund-real:active { transform: translateY(4px); box-shadow: none; }
+
+/* --- 下部：取り出し口 --- */
+.bottom-section { margin-top: 15px; }
+.dispenser {
+    height: 90px;
+    background-color: #111;
+    border-radius: 4px;
+    border: 4px inset #666;
+    position: relative;
+}
+/* 透明なフラップ（押し込み扉ｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋｋ） */
+.dispenser-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 80%;
+    background: rgba(255,255,255,0.1);
+    border-bottom: 2px solid #555;
+}
+
+/* --- 自販機の脚 --- */
+.machine-feet {
+    position: absolute;
+    bottom: -15px; left: 20px; right: 20px;
+    display: flex; justify-content: space-between;
+}
+.foot {
+    width: 30px; height: 15px;
+    background: #333;
+    border-radius: 2px;
+}
+
+/* =========================================
+   画面下部：硬貨投入エリア（固定）
+========================================= */
+.coin-area {
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 20vh;
+    background-color: #fff; border-top: 3px solid #ddd;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100; box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+}
+.coin-buttons { display: flex; gap: 20px; }
+.btn-coin {
+    width: 80px; height: 80px; border-radius: 50%;
+    background-color: #e5e5e5; color: #333; font-size: 18px; font-weight: bold;
+    border: 3px solid #ccc; cursor: pointer; box-shadow: 0 6px 0 #bbb;
+    transition: all 0.1s;
+}
+/* 硬貨っぽい色分け */
+.btn-coin[data-amount="10"] { background-color: #cd7f32; color: #fff; border-color: #a0522d; box-shadow: 0 6px 0 #8b4513; }
+.btn-coin[data-amount="50"] { background-color: #c0c0c0; border-color: #999; box-shadow: 0 6px 0 #777; }
+.btn-coin[data-amount="100"] { background-color: #e6e6fa; border-color: #b0c4de; box-shadow: 0 6px 0 #778899; }
+
+.btn-coin:active { transform: translateY(6px); box-shadow: none; }

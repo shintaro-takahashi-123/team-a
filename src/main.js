@@ -19,16 +19,18 @@ async function initVendingMachine() {
         productContainer.innerHTML = ''; // コンテナをクリア
 
         products.forEach(product => {
-            // ボタン要素の作成
             const btn = document.createElement('button');
-            const colorText = product.color === 0 ? '青(つめた〜い)' : '赤(あたたか〜い)';
             
-            btn.innerHTML = `${colorText}<br>￥${product.price}`;
-            btn.className = 'btn-product';
+            // URA枠（青=0）と通常枠（赤=1）でクラスを分ける
+            const colorClass = product.color === 0 ? 'color-blue' : 'color-red';
+            btn.className = `btn-product ${colorClass}`; 
+            
+            // 文字はCSSで描画するので、ここは不要になります
+            // btn.innerHTML = `${colorText}<br>￥${product.price}`; 
+            
             btn.dataset.id = product.product_id;
-            btn.dataset.price = product.price;
-            btn.disabled = true; // 初期状態は押せない（ランプ消灯）
-
+            btn.dataset.price = product.price; // ここに入れた金額をCSSが読み取って表示します
+            btn.disabled = true;   
             // 商品ボタンクリック時のイベント
             btn.addEventListener('click', () => purchaseProduct(product.product_id, product.price));
 
