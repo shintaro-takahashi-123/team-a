@@ -24,6 +24,8 @@ try {
     $character = $stmt->fetch();
 
     if ($character) {
+        // 画像パスを絶対パスに調整（ブラウザからのアクセス用）
+        $character['image_path'] = '/images/' . basename($character['image_path']);
         echo json_encode(['success' => true, 'data' => $character]);
     } else {
         echo json_encode(['success' => false, 'error' => 'Character not found']);

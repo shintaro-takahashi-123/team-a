@@ -59,6 +59,43 @@
     box-shadow: 0 8px 18px rgba(59, 76, 202, 0.28);
 }
 
+/* モーダル内部を左右に分割する flexbox レイアウト */
+.modal-flex-container {
+  display: flex;
+  /* ここから */
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  /* ここまで追記 */
+}
+
+    /*display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;*/
+
+.modal-image-column,
+.modal-details-column {
+    flex: 1 1 220px;
+}
+
+.modal-image-column {
+    min-width: 160px;
+}
+
+/* 画像表示に関する調整：img を横幅100%にして、小さくなりすぎないようにする */
+.modal-image-column img {
+    width: 100%; /* カラム幅に合わせる */
+    max-width: 100%;
+    height: auto; /* アスペクト比を維持 */
+    display: block; /* 画像の余白制御を安定させる */
+    object-fit: contain; /* 画像を切り取らずに収める */
+}
+
+.modal-details-column {
+    min-width: 220px;
+}
+
 #result-modal p:first-of-type {
     margin-top: 0;
 }
@@ -77,6 +114,11 @@
         top: 6%;
         width: 96%;
         padding: 18px;
+    }
+
+    /* スマホなど狭い画面では左右のカラムを縦並びにする */
+    .modal-flex-container {
+        flex-direction: column;
     }
 
     #result-modal h3 {
