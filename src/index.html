@@ -3,26 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <title>自動販売機風人物紹介</title>
-    <link rel="stylesheet" href="style/base.css">
-    <link rel="stylesheet" href="style/popup.css">
-    <link rel="stylesheet" href="style/reset.css">
+    <link rel="stylesheet" href="style/reset.css?v=1">
+    <link rel="stylesheet" href="style/base.css?v=1">
+    <link rel="stylesheet" href="style/popup.css?v=1">
 </head>
 <body>
-    <div>
-        <h2>投入金額: <span id="monitor">0</span> 円</h2>
-        <button id="btn-refund">返金レバー（リセット）</button>
-    </div>
 
-    <div id="product-container">
+    <div class="vending-machine-wrapper">
+        <div class="vending-machine">
+            
+            <div class="glass-window">
+                <div class="glass-reflection"></div>
+                <div id="product-container" class="product-grid">
+                    </div>
+            </div>
+
+            <div class="middle-section">
+                <div class="ad-space">
+                    </div>
+                
+                <div class="control-panel">
+                    <div class="monitor-wrapper">
+                        <div class="monitor-screen">
+                            <div class="monitor-bg-digits">8888</div>
+                            <div class="monitor-display"><span id="monitor">0</span></div>
+                        </div>
+                    </div>
+                    <div class="hardware-details">
+                        <div class="coin-slot-bg"><div class="coin-slot"></div></div>
+                        <button id="btn-refund" class="btn-refund-real">返却</button>
+                    </div>
+                    <div class="bill-acceptor-wrapper">
+                        <div class="bill-acceptor"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-section">
+                <div class="dispenser">
+                    <div class="dispenser-flap"></div>
+                </div>
+            </div>
+
+            <div class="machine-feet">
+                <div class="foot"></div>
+                <div class="foot"></div>
+            </div>
         </div>
-
-    <hr>
-
-    <div id="coin-area">
-        <h3>硬貨投入</h3>
-        <button class="btn-coin" data-amount="10">10円</button>
-        <button class="btn-coin" data-amount="50">50円</button>
-        <button class="btn-coin" data-amount="100">100円</button>
+    </div>
+    <div id="coin-area" class="coin-area">
+        <div class="coin-buttons">
+            <button class="btn-coin" data-amount="10">10円</button>
+            <button class="btn-coin" data-amount="50">50円</button>
+            <button class="btn-coin" data-amount="100">100円</button>
+        </div>
     </div>
 
     <div id="result-modal" style="display: none; border: 2px solid black; padding: 20px; margin-top: 20px;">
@@ -32,6 +66,6 @@
         <button id="btn-close-modal">閉じる</button>
     </div>
 
-    <script src="main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
