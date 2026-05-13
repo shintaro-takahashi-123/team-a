@@ -100,10 +100,34 @@ async function purchaseProduct(productId, price) {
 // モーダルの表示
 function showModal(characterData) {
     document.getElementById('modal-name').textContent = characterData.name;
-    document.getElementById('modal-image').textContent = characterData.image_path; 
-    document.getElementById('modal-audio').textContent = characterData.audio_path; 
+
+    // 画像表示部分: img 要素があればそのまま利用し、なければ span の中に生成する
+    const modalImageContainer = document.getElementById('modal-image');
+    let imageElement;
+
+    if (modalImageContainer && modalImageContainer.tagName.toLowerCase() === 'img') {
+        imageElement = modalImageContainer;
+    } else {
+        imageElement = document.createElement('img');
+        imageElement.id = 'modal-image';
+        imageElement.alt = `${characterData.name} の画像`;
+        if (modalImageContainer) {
+            modalImageContainer.innerHTML = '';
+            modalImageContainer.appendChild(imageElement);
+        }
+    }
+
+    imageElement.src = characterData.image_path;
+    imageElement.alt = `${characterData.name} の画像`;
+
+    const imagePathSpan = document.getElementById('modal-image-path');
+    if (imagePathSpan) {
+        imagePathSpan.textContent = characterData.image_path;
+    }
+
+    document.getElementById('modal-audio').textContent = characterData.audio_path;
     document.getElementById('modal-link').href = characterData.profile_link;
-    
+
     resultModal.style.display = 'block';
 }
 
