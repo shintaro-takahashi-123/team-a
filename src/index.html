@@ -8,49 +8,52 @@
     <link rel="stylesheet" href="style/popup.css?v=1">
 </head>
 <body>
-
-    <div class="vending-machine-wrapper">
-        <div class="vending-machine">
-            
-            <div class="glass-window">
-                <div class="glass-reflection"></div>
-                <div id="product-container" class="product-grid">
-                    </div>
-            </div>
-
-            <div class="middle-section">
-                <div class="ad-space">
-                    </div>
-                
-                <div class="control-panel">
-                    <div class="monitor-wrapper">
-                        <div class="monitor-screen">
-                            <div class="monitor-bg-digits">8888</div>
-                            <div class="monitor-display"><span id="monitor">0</span></div>
+    <div id="app-viewport" class="app-viewport">
+        <div class="vending-machine-wrapper">
+            <div class="vending-machine">
+                <div class="glass-window">
+                    <div class="glass-reflection"></div>
+                    <div id="product-container" class="product-grid"></div>
+                </div>
+                <div class="middle-section">
+                    <div class="ad-space"></div>
+                    <div class="control-panel">
+                        <div class="monitor-wrapper">
+                            <div class="monitor-screen">
+                                <div class="monitor-bg-digits">8888</div>
+                                <div class="monitor-display"><span id="monitor">0</span></div>
+                            </div>
+                        </div>
+                        <div class="hardware-details">
+                            <div class="coin-slot-bg"><div class="coin-slot"></div></div>
+                            <button id="btn-refund" class="btn-refund-real">返却</button>
+                        </div>
+                        <div class="bill-acceptor-wrapper">
+                            <div class="bill-acceptor"></div>
                         </div>
                     </div>
-                    <div class="hardware-details">
-                        <div class="coin-slot-bg"><div class="coin-slot"></div></div>
-                        <button id="btn-refund" class="btn-refund-real">返却</button>
+                </div>
+                <div class="bottom-section">
+                    <div class="eco-sticker">
+                        <span class="eco-icon">♻️</span> ecoる、自販機
                     </div>
-                    <div class="bill-acceptor-wrapper">
-                        <div class="bill-acceptor"></div>
+                    
+                    <div class="dispenser">
+                        <div id="vended-item" class="vended-item"></div>
+                        <div class="dispenser-flap"></div>
                     </div>
                 </div>
-            </div>
-
-            <div class="bottom-section">
-                <div class="dispenser">
-                    <div class="dispenser-flap"></div>
+                <div class="machine-feet">
+                    <div class="foot"></div>
+                    <div class="foot"></div>
                 </div>
-            </div>
-
-            <div class="machine-feet">
-                <div class="foot"></div>
-                <div class="foot"></div>
             </div>
         </div>
     </div>
+
+
+
+
     <div id="coin-area" class="coin-area">
         <div class="coin-buttons">
             <button class="btn-coin" data-amount="10">10円</button>
