@@ -1,3 +1,7 @@
+SET NAMES utf8mb4;
+ALTER DATABASE vending_machine_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+
 -- 1. キャラクター情報を管理するテーブル
 CREATE TABLE characters (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -6,7 +10,7 @@ CREATE TABLE characters (
     audio_path VARCHAR(255) NOT NULL COMMENT '対象人物の音声格納パス',
     profile_link VARCHAR(255) NOT NULL COMMENT '自己紹介別サイトのリンク',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
 -- 2. 自販機の商品（ボタン）設定を管理するテーブル
 CREATE TABLE products (
@@ -28,8 +32,8 @@ CREATE TABLE products (
 -- 1. charactersテーブルへのテストデータ（10件）
 INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
 ('シークレット人物 (URA)', 'images/ura.png', 'audio/ura.mp3', 'https://example.com/ura'),
-('高橋 伸太郎', 'images/suzuki.png', 'audio/suzuki.mp3',  '最近はSF映画にはまっています。中でも「メッセージ」は、宇宙人との交渉、異言語の謎めかしさがとても面白かったです。', 'https://example.com/suzuki'),
-('新屋敷 稔', 'images/sato.png', 'audio/sato.mp3', 'https://example.com/sato'),
+('高橋 伸太郎', 'images/suzuki.png', 'audio/suzuki.mp3',  'https://example.com/suzuki'),
+('FFFF', 'images/sato.png', 'audio/sato.mp3', 'https://example.com/sato'),
 ('田中 太郎', 'images/tanaka.png', 'audio/tanaka.mp3', 'https://example.com/tanaka'),
 ('伊藤 美咲', 'images/ito.png', 'audio/ito.mp3', 'https://example.com/ito'),
 ('渡辺 健太', 'images/watanabe.png', 'audio/watanabe.mp3', 'https://example.com/watanabe'),

@@ -93,10 +93,18 @@
 }
 
 .modal-details-column {
+    display: flex;
+    flex-direction: column;
     min-width: 220px;
 }
 
-#result-modal p:first-of-type {
+#result-modal p {
+    flex-grow: 1;
+}
+#result-modal .footer-column {
+    margin-top: auto;
+}
+/*#result-modal p:first-of-type {
     margin-top: 0;
 }
 
@@ -107,8 +115,7 @@
 #result-modal a#modal-link {
     display: inline-block;
     margin-top: 6px;
-}
-
+}*/
 @media (max-width: 520px) {
     #result-modal {
         top: 6%;
