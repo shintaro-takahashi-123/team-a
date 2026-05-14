@@ -444,3 +444,50 @@
     background: rgba(255,255,255,0.05);
     border-bottom: 2px solid #444;
 }
+
+.dispenser {
+    height: 100px;
+    background-color: #111;
+    border-radius: 4px;
+    border: 4px inset #555;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    overflow: hidden; /* ★重要: 枠外にあるボトルを見えなくする（マスク） */
+}
+
+.dispenser-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 85%;
+    background: rgba(255,255,255,0.15);
+    border-bottom: 2px solid #444;
+    z-index: 10; /* ボトルより手前に配置 */
+}
+
+/* 落下してくる商品 */
+.vended-item {
+    position: absolute;
+    top: -100px; /* 初期位置は取り出し口の遥か上（overflow:hiddenで見えない） */
+    left: 50%;
+    transform: translateX(-50%) rotate(90deg); /* 提案通り横向きに */
+    width: 35px; 
+    height: 80px;
+    border-radius: 5px 5px 2px 2px;
+    z-index: 5; /* フラップ(10)の奥、背景(0)の手前 */
+}
+
+/* ボトルの色（既存のダミー商品の色指定を使い回し） */
+.vended-item.color-blue { background: linear-gradient(to right, #2980b9, #6dd5ed, #2980b9); }
+.vended-item.color-red { background: linear-gradient(to right, #c0392b, #ff7e5f, #c0392b); }
+
+/* JSでこのクラスが付与されると落下アニメーション発動 */
+.vended-item.drop-anim {
+    animation: dropBounce 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* 落下＋ちょっとバウンドするキーフレーム */
+@keyframes dropBounce {
+    0%   { top: -100px; }
+    60%  { top: 25px; } /* 一度底に当たる */
+    80%  { top: 15px; } /* 少し跳ね返る */
+    100% { top: 25px; } /* 底に落ち着く */
+}

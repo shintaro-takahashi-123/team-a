@@ -15,24 +15,18 @@ async function initVendingMachine() {
     try {
         const response = await fetch('api_init.php');
         const products = await response.json();
-        
-        productContainer.innerHTML = ''; // コンテナをクリア
+        productContainer.innerHTML = ''; 
 
         products.forEach(product => {
             const btn = document.createElement('button');
-            
-            // URA枠（青=0）と通常枠（赤=1）でクラスを分ける
             const colorClass = product.color === 0 ? 'color-blue' : 'color-red';
             btn.className = `btn-product ${colorClass}`; 
-            
-            // 文字はCSSで描画するので、ここは不要になります
-            // btn.innerHTML = `${colorText}<br>￥${product.price}`; 
-            
             btn.dataset.id = product.product_id;
-            btn.dataset.price = product.price; // ここに入れた金額をCSSが読み取って表示します
-            btn.disabled = true;   
-            // 商品ボタンクリック時のイベント
-            btn.addEventListener('click', () => purchaseProduct(product.product_id, product.price));
+            btn.dataset.price = product.price;
+            btn.disabled = true;
+
+            // ★変更: 買った商品の色(colorClass)も引数として渡す
+            btn.addEventListener('click', () => purchaseProduct(product.product_id, product.price, colorClass));
 
             productContainer.appendChild(btn);
         });
@@ -72,7 +66,7 @@ function updateProductButtons() {
 }
 
 // 購入処理（APIへ通信）
-async function purchaseProduct(productId, price) {
+async function purchaseProduct(productId, price, colorClass) {
     try {
         const response = await fetch('api_purchase.php', {
             method: 'POST',
@@ -82,13 +76,34 @@ async function purchaseProduct(productId, price) {
         const result = await response.json();
 
         if (result.success) {
-            // 金額を減算（実際の自販機の挙動。リセットしたい場合は totalAmount = 0; にする）
+            // 金額減算と表示更新
             totalAmount -= price;
             updateMonitor();
             updateProductButtons();
 
-            // モーダルにデータを流し込んで表示
-            showModal(result.data);
+            // アニメーション用のDOM取得
+            const viewport = document.getElementById('app-viewport');
+            const dispenser = document.querySelector('.dispenser');
+            const vendedItem = document.getElementById('vended-item');
+
+            // 【演出1】取り出し口までカメラをスクロールさせる
+            viewport.scrollTo({
+                top: dispenser.offsetTop - 100, // 取り出し口が良い位置に来るよう調整
+                behavior: 'smooth'
+            });
+
+            // 【演出2】スクロールが終わる頃（800ミリ秒後）に商品を落とす
+            setTimeout(() => {
+                // 買った色（赤or青）をセットして、落下アニメーションを付与
+                vendedItem.className = `vended-item ${colorClass} drop-anim`;
+
+                // 【演出3】落ちてから少し間を置いて（1200ミリ秒後）、ポップアップ表示
+                setTimeout(() => {
+                    showModal(result.data);
+                }, 1200);
+
+            }, 800);
+
         } else {
             alert('エラーが発生しました: ' + result.error);
         }
@@ -134,6 +149,15 @@ function showModal(characterData) {
 // モーダルを閉じる
 btnCloseModal.addEventListener('click', () => {
     resultModal.style.display = 'none';
+    
+    // 取り出し口の商品を消す（初期状態に戻す）
+    document.getElementById('vended-item').className = 'vended-item';
+    
+    // カメラを一番上の自販機全体が見える位置に戻す
+    document.getElementById('app-viewport').scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 });
 
 // 硬貨ボタンのイベントリスナー登録

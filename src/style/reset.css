@@ -2,8 +2,16 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f0f0f0;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    padding-bottom: 30vh; 
+    overflow: hidden; /* ユーザーによる画面スクロールを禁止 */
+}
+
+/* JSで自動スクロールさせるためのビューポート */
+.app-viewport {
+    height: 100vh;
+    overflow-y: hidden; /* ここもユーザー操作は禁止 */
+    scroll-behavior: smooth; /* JSでスクロールした際にヌルッと動かす魔法の1行 */
+    padding-bottom: 25vh; /* 硬貨エリアの分の余白 */
+    box-sizing: border-box;
 }
 
 @font-face {
