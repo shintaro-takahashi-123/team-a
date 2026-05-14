@@ -1,7 +1,7 @@
 <?php
 // api_purchase.php
 require 'db.php';
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 // POSTデータを受け取る
 $input = json_decode(file_get_contents('php://input'), true);
