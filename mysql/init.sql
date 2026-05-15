@@ -31,40 +31,76 @@ CREATE TABLE products (
 
 -- 1. charactersテーブルへのテストデータ（13件）
 INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
-('テスト画像00', 'images/000.png', 'images/000.pnカニのような姿をしたゼイジャッキー。
-WEBサイトの脆弱性の代表ともいえる、クロスサイトスクリプティング脆弱性を生み出す。
-正規のサイトの改ざんにより情報を騙しとったり、他のユーザになりすますために罠を仕掛けたりする。', 'https://minnano.ubsecure.jp/2024csrf'),
-('テスト画像01', 'images/01.png', 'どこからともなく風に乗って現れてサーファーの板をのっとり、狙った場所でサーフ板の持ち主になりすましていたずらをする。
+('クロスサイトリクエストフォージェリ', 'images/00.png',
+ 'どこからともなく風に乗って現れてサーファーの板をのっとり、狙った場所でサーフ板の持ち主になりすましていたずらをする。
 成りすましたユーザの登録情報を変更したり、ユーザの権限で物品購入や送金など不正な操作をしたりする。
-クロスサイトスクリプティングと名前が似ているが全くの別種である。', 'https://minnano.ubsecure.jp/http-header-injection'),
-('テスト画像02', 'images/02.png', '大好物の貝に麻痺させる毒を注入し、動きをにぶらせ捕食する。
-からだが変色しているのは自分の毒にあてられているせいらしい。
-', 'https://ja.wikipedia.org/wiki/LDAP%E3%82%A4%E3%83%B3%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3'),
-('テスト画像03', 'images/03.png', 'お手製のCookieをみんなに配る心優しいゼイジャッキー。
+クロスサイトスクリプティングと名前が似ているが全くの別種である。',
+ 'https://minnano.ubsecure.jp/2024csrf'),
+
+('HTTPヘッダインジェクション', 'images/01.png',
+'嚙まれたら最後、牙から改行コードを注入し、HTTPヘッダを改ざん。
+アカウントの乗っ取りやユーザなりすまし、コンテンツ改ざん、意図しないリダイレクトなどの被害を与える。', 
+'https://minnano.ubsecure.jp/http-header-injection'),
+
+('LDAPインジェクション', 'images/02.png', 
+'針のような鋭い舌で突き刺して情報を捕食する。
+希少な生き物のため現代ではめったにお目にかかれない。', 
+'https://ja.wikipedia.org/wiki/LDAP%E3%82%A4%E3%83%B3%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3'),
+
+('OSコマンドインジェクション', 'images/03.png', 
+'大好物の貝に麻痺させる毒を注入し、動きをにぶらせ捕食する。
+からだが変色しているのは自分の毒にあてられているせいらしい。', 
+'https://minnano.ubsecure.jp/os-command-injection'),
+
+('セッションフィクセーション', 'images/04.png', 
+'お手製のCookieをみんなに配る心優しいゼイジャッキー。
 しかし、それは作られた仮面に過ぎなかった……。
 受け取ったCookieをずっと持ったままログインすると、ゼイジャッキーがユーザになりすまして権限を悪用してしまう。
-なりすまされたユーザは登録情報を変更されてしまったり、ユーザの権限で不正に操作されてしまったりという被害を受ける。', 'https://minnano.ubsecure.jp/os-command-injection'),
-('テスト画像04', 'images/04.png', '海賊風の眼帯はオシャレで着用。ユーザのセッションIDを強奪し、そのユーザになりすまして権限を悪用する。', 'https://minnano.ubsecure.jp/sql-injection'),
+なりすまされたユーザは登録情報を変更されてしまったり、ユーザの権限で不正に操作されてしまったりという被害を受ける。', 
+'https://minnano.ubsecure.jp/session_fixation'),
 
-('テスト画像05', 'images/05.png', 'とある悪の組織によって開発されたシャチ型ロボットゼイジャッキー。
-からだに備えた注射器型の魚雷でデータベースを破壊して、中の情報を大量に食い荒らすぞ！！', 'https://minnano.ubsecure.jp/session_fixation'),
-('テスト画像06', 'images/06.png', '嚙まれたら最後、牙から改行コードを注入し、HTTPヘッダを改ざん。
-アカウントの乗っ取りやユーザなりすまし、コンテンツ改ざん、意図しないリダイレクトなどの被害を与える。', 'https://minnano.ubsecure.jp/session_hijacking'),
-('テスト画像07', 'images/07.png', '数々のファイルシステムを攻略してきたトレジャーハンター。
-闇市場に流すため、隠された伝説のお宝を持ちカエル。', 'https://ja.wikipedia.org/wiki/XML%E5%A4%96%E9%83%A8%E5%AE%9F%E4%BD%93%E6%94%BB%E6%92%83'),
-('テスト画像08', 'images/08.png', 'とある悪の組織によって開発されたウバザメ型ロボットゼイジャッキー。
-吸い込まれたものは異空間に転送されるぞ！！
+('セッションハイジャック', 'images/05.png', 
+'海賊風の眼帯はオシャレで着用。ユーザのセッションIDを強奪し、そのユーザになりすまして権限を悪用する。', 
+'https://minnano.ubsecure.jp/session_hijacking'),
 
-', 'https://minnano.ubsecure.jp/cross-site-scripting'),
-('テスト画像09', 'images/09.png', '針のような鋭い舌で突き刺して情報を捕食する。
-希少な生き物のため現代ではめったにお目にかかれない。', 'https://minnano.ubsecure.jp/xpath-injection'),
-('テスト画像10', 'images/10.png', 'XMLの海に潜むアカエイのような姿をしたゼイジャッキー。
-不用意に釣り上げると、しっぽに潜ませた注射器で毒を注入してくる。険しいXMLの海で揉まれた傷がからだ中にある。', 'https://www.classmethod-security.jp/post/open-redirect'),
-('テスト画像11', 'images/11.png', '迷惑な文書を大量に送り付け嫌がらせをしたり、重要なデータをこっそり持ち帰ったりする。
-とある悪の組織の末端構成員たちで顔のマークは手書きらしい。', 'https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AB'),
-('テスト画像12', 'images/12.png', 'とある悪の組織によって開発されたムカデ型ロボットゼイジャッキー。
-からだを分割することができ、それぞれ別の攻撃方法を持っている。', 'https://e-words.jp/w/%E3%83%87%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA.html'),
-('URAさん', 'images/sato.png', '趣味は麻雀らしいです！すごく強いらしいです...！！！', 'https://ja.wikipedia.org/wiki/%E6%A1%9C%E4%BA%95%E7%AB%A0%E4%B8%80');
+('SQLインジェクション', 'images/06.png', 
+'嚙まれたら最後、牙から改行コードを注入し、HTTPヘッダを改ざん。
+アカウントの乗っ取りやユーザなりすまし、コンテンツ改ざん、意図しないリダイレクトなどの被害を与える。', 
+'https://minnano.ubsecure.jp/sql-injection'),
+
+('XML外部実体参照', 'images/07.png', 
+'迷惑な文書を大量に送り付け嫌がらせをしたり、重要なデータをこっそり持ち帰ったりする。
+とある悪の組織の末端構成員たちで顔のマークは手書きらしい。', 
+'https://ja.wikipedia.org/wiki/XML%E5%A4%96%E9%83%A8%E5%AE%9F%E4%BD%93%E6%94%BB%E6%92%83'),
+
+('XPathインジェクション', 'images/08.png', 
+'XMLの海に潜むアカエイのような姿をしたゼイジャッキー。
+不用意に釣り上げると、しっぽに潜ませた注射器で毒を注入してくる。険しいXMLの海で揉まれた傷がからだ中にある。', 
+'https://minnano.ubsecure.jp/xpath-injection'),
+
+('テスト画像09', 'images/09.png', 
+'針のような鋭い舌で突き刺して情報を捕食する。
+希少な生き物のため現代ではめったにお目にかかれない。', 
+'https://minnano.ubsecure.jp/xpath-injection'),
+
+('オープンリダイレクト', 'images/10.png', 
+'とある悪の組織によって開発されたウバザメ型ロボットゼイジャッキー。
+吸い込まれたものは異空間に転送されるぞ！！', 
+'https://www.classmethod-security.jp/post/open-redirect'),
+
+('ディレクトリトラバーサル', 'images/11.png', 
+'数々のファイルシステムを攻略してきたトレジャーハンター。
+闇市場に流すため、隠された伝説のお宝を持ちカエル。', 
+'https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AB'),
+
+('安全でないデシリアライゼーション', 'images/12.png', 
+'とある悪の組織によって開発されたムカデ型ロボットゼイジャッキー。
+からだを分割することができ、それぞれ別の攻撃方法を持っている。', 
+'https://e-words.jp/w/%E3%83%87%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA.html'),
+
+('URAさん', 'images/sato.png', 
+'趣味は麻雀らしいです！すごく強いらしいです...！！！', 
+'https://ja.wikipedia.org/wiki/%E6%A1%9C%E4%BA%95%E7%AB%A0%E4%B8%80');
 
 -- 2. productsテーブルへのテストデータ（charactersのid 1〜13に対応）
 -- color: 0(青), 1(赤) / price: 100〜250 / is_ura: 1(URA), 0(通常)
