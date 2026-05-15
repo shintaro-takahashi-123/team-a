@@ -16,7 +16,7 @@
 
 #result-modal h3 {
     margin: 0 0 10px;
-    font-size: 1.4rem;
+    font-size: 2.3rem;
     color: #1e3a8a;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -96,10 +96,12 @@
     display: flex;
     flex-direction: column;
     min-width: 220px;
+    flex-grow: 1
 }
 
 #result-modal p {
     flex-grow: 1;
+    font-size: 1.2rem;
 }
 #result-modal .footer-column {
     margin-top: auto;
