@@ -31,19 +31,19 @@ CREATE TABLE products (
 
 -- 1. charactersテーブルへのテストデータ（13件）
 INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
-('テスト画像00', 'images/000.png', 'images/000.png', 'https://example.com/sample'),
-('テスト画像01', 'images/01.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像02', 'images/02.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像03', 'images/03.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像04', 'images/04.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像05', 'images/05.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像06', 'images/06.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像07', 'images/07.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像08', 'images/08.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像09', 'images/09.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像10', 'images/10.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像11', 'images/11.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像12', 'images/12.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像00', 'images/00.png', 'images/00.png', 'https://minnano.ubsecure.jp/2024csrf'),
+('テスト画像01', 'images/01.png', 'sample.mp3', 'https://minnano.ubsecure.jp/http-header-injection'),
+('テスト画像02', 'images/02.png', 'sample.mp3', 'https://ja.wikipedia.org/wiki/LDAP%E3%82%A4%E3%83%B3%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3'),
+('テスト画像03', 'images/03.png', 'sample.mp3', 'https://minnano.ubsecure.jp/os-command-injection'),
+('テスト画像04', 'images/04.png', 'sample.mp3', 'https://minnano.ubsecure.jp/sql-injection'),
+('テスト画像05', 'images/05.png', 'sample.mp3', 'https://minnano.ubsecure.jp/session_fixation'),
+('テスト画像06', 'images/06.png', 'sample.mp3', 'https://minnano.ubsecure.jp/session_hijacking'),
+('テスト画像07', 'images/07.png', 'sample.mp3', 'https://ja.wikipedia.org/wiki/XML%E5%A4%96%E9%83%A8%E5%AE%9F%E4%BD%93%E6%94%BB%E6%92%83'),
+('テスト画像08', 'images/08.png', 'sample.mp3', 'https://minnano.ubsecure.jp/cross-site-scripting'),
+('テスト画像09', 'images/09.png', 'sample.mp3', 'https://minnano.ubsecure.jp/xpath-injection'),
+('テスト画像10', 'images/10.png', 'sample.mp3', 'https://www.classmethod-security.jp/post/open-redirect'),
+('テスト画像11', 'images/11.png', 'sample.mp3', 'https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AB'),
+('テスト画像12', 'images/12.png', 'sample.mp3', 'https://e-words.jp/w/%E3%83%87%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA.html'),
 ('sato', 'images/sato.png', 'sample.mp3', 'https://example.com/sample');
 
 -- 2. productsテーブルへのテストデータ（charactersのid 1〜13に対応）
