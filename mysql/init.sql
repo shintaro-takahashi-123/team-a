@@ -29,29 +29,37 @@ CREATE TABLE products (
 -- テストデータの投入（INSERT）
 -- --------------------------------------------------------
 
--- 1. charactersテーブルへのテストデータ（10件）
+-- 1. charactersテーブルへのテストデータ（13件）
 INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
-('シークレット人物 (URA)', 'images/ura.png', 'audio/ura.mp3', 'https://example.com/ura'),
-('高橋 伸太郎', 'images/suzuki.png', 'audio/suzuki.mp3',  'https://example.com/suzuki'),
-('FFFF', 'images/sato.png', 'audio/sato.mp3', 'https://example.com/sato'),
-('田中 太郎', 'images/tanaka.png', 'audio/tanaka.mp3', 'https://example.com/tanaka'),
-('伊藤 美咲', 'images/ito.png', 'audio/ito.mp3', 'https://example.com/ito'),
-('渡辺 健太', 'images/watanabe.png', 'audio/watanabe.mp3', 'https://example.com/watanabe'),
-('山本 さくら', 'images/yamamoto.png', 'audio/yamamoto.mp3', 'https://example.com/yamamoto'),
-('中村 翔', 'images/nakamura.png', 'audio/nakamura.mp3', 'https://example.com/nakamura'),
-('小林 結衣', 'images/kobayashi.png', 'audio/kobayashi.mp3', 'https://example.com/kobayashi'),
-('加藤 蓮', 'images/kato.png', 'audio/kato.mp3', 'https://example.com/kato');
+('テスト画像00', 'images/000.png', 'images/000.png', 'https://example.com/sample'),
+('テスト画像01', 'images/01.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像02', 'images/02.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像03', 'images/03.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像04', 'images/04.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像05', 'images/05.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像06', 'images/06.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像07', 'images/07.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像08', 'images/08.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像09', 'images/09.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像10', 'images/10.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像11', 'images/11.png', 'sample.mp3', 'https://example.com/sample'),
+('テスト画像12', 'images/12.png', 'sample.mp3', 'https://example.com/sample'),
+('sato', 'images/sato.png', 'sample.mp3', 'https://example.com/sample');
 
--- 2. productsテーブルへのテストデータ（charactersのid 1〜10に対応）
+-- 2. productsテーブルへのテストデータ（charactersのid 1〜13に対応）
 -- color: 0(青), 1(赤) / price: 100〜250 / is_ura: 1(URA), 0(通常)
 INSERT INTO products (character_id, color, price, is_ura) VALUES
-(1, 0, 120, 1),  -- ID 1: URA確定枠（青・120円）
-(2, 1, 130, 0),  -- ID 2: 通常枠（赤・130円）
-(3, 0, 150, 0),  -- ID 3: 通常枠（青・150円）
-(4, 1, 100, 0),  -- ID 4: 通常枠（赤・100円）
-(5, 0, 250, 0),  -- ID 5: 通常枠（青・250円）
-(6, 1, 200, 0),  -- ID 6: 通常枠（赤・200円）
-(7, 0, 180, 0),  -- ID 7: 通常枠（青・180円）
-(8, 1, 110, 0),  -- ID 8: 通常枠（赤・110円）
-(9, 0, 140, 0),  -- ID 9: 通常枠（青・140円）
-(10, 1, 220, 0); -- ID 10: 通常枠（赤・220円）
+(1, 0, 120, 1),  
+(2, 1, 130, 0),  
+(3, 0, 150, 0),  
+(4, 1, 100, 0),  
+(5, 0, 250, 0),  
+(6, 1, 200, 0),  
+(7, 0, 180, 0),  
+(8, 1, 110, 0),  
+(9, 0, 140, 0),  
+(10, 1, 220, 0), 
+(11, 0, 130, 0), 
+(12, 1, 140, 0), 
+(13, 0, 150, 0),
+(14, 0, 500, 0); 
