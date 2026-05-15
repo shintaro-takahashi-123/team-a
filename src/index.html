@@ -63,23 +63,36 @@
     </div>
 
     <div id="result-modal">
-        <!-- モーダル本体: 左側に画像プレビュー、右側にそれ以外の詳細を表示する flexbox レイアウト -->
-        <div class="modal-flex-container">
-            <div class="modal-image-column">
-                <p>画像プレビュー:</p>
-                <img id="modal-image" alt="人物画像" src="images/sato.png" />
-                <p>画像パス: <span id="modal-image-path"></span></p>
-            </div>
-                <div class="modal-details-column">
-                    <div><h3 id="modal-name">名前</h3></div>
-                    <div></div><p>詳細: <span id="modal-audio"></span></p></div>
-                    <div class="footer-column">
-                    <p><a href="#" id="modal-link" target="_blank">紹介サイト</a></p>
-                     <button id="btn-close-modal">閉じる</button>
-                    </div>
-                </div>
+    <!-- モーダル本体 -->
+    <div class="modal-flex-container">
+
+        <!-- 左側：画像 -->
+        <div class="modal-image-column">
+            <!--<p>画像プレビュー:</p>-->
+            <img id="modal-image" alt="人物画像" src="images/sato.png" />
+            <!-- <p>画像パス: <span id="modal-image-path"></span></p> -->
         </div>
+
+        <!-- 右側：名前・詳細・リンク・閉じるボタン -->
+        <div class="modal-details-column">
+            <h3 id="modal-name">名前</h3>
+
+            <p>
+                詳細:
+                <span id="modal-audio"></span>
+            </p>
+
+            <div class="footer-column">
+                <p>
+                    <a href="#" id="modal-link" target="_blank">紹介サイト</a>
+                </p>
+                <button id="btn-close-modal">閉じる</button>
+            </div>
+        </div>
+
     </div>
+</div>
+
 
 <script src="main.js"></script>
 </body>

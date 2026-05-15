@@ -29,29 +29,57 @@ CREATE TABLE products (
 -- テストデータの投入（INSERT）
 -- --------------------------------------------------------
 
--- 1. charactersテーブルへのテストデータ（10件）
+-- 1. charactersテーブルへのテストデータ（13件）
 INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
-('シークレット人物 (URA)', 'images/ura.png', 'audio/ura.mp3', 'https://example.com/ura'),
-('高橋 伸太郎', 'images/suzuki.png', 'audio/suzuki.mp3',  'https://example.com/suzuki'),
-('FFFF', 'images/sato.png', 'audio/sato.mp3', 'https://example.com/sato'),
-('田中 太郎', 'images/tanaka.png', 'audio/tanaka.mp3', 'https://example.com/tanaka'),
-('伊藤 美咲', 'images/ito.png', 'audio/ito.mp3', 'https://example.com/ito'),
-('渡辺 健太', 'images/watanabe.png', 'audio/watanabe.mp3', 'https://example.com/watanabe'),
-('山本 さくら', 'images/yamamoto.png', 'audio/yamamoto.mp3', 'https://example.com/yamamoto'),
-('中村 翔', 'images/nakamura.png', 'audio/nakamura.mp3', 'https://example.com/nakamura'),
-('小林 結衣', 'images/kobayashi.png', 'audio/kobayashi.mp3', 'https://example.com/kobayashi'),
-('加藤 蓮', 'images/kato.png', 'audio/kato.mp3', 'https://example.com/kato');
+('テスト画像00', 'images/000.png', 'images/000.pnカニのような姿をしたゼイジャッキー。
+WEBサイトの脆弱性の代表ともいえる、クロスサイトスクリプティング脆弱性を生み出す。
+正規のサイトの改ざんにより情報を騙しとったり、他のユーザになりすますために罠を仕掛けたりする。', 'https://minnano.ubsecure.jp/2024csrf'),
+('テスト画像01', 'images/01.png', 'どこからともなく風に乗って現れてサーファーの板をのっとり、狙った場所でサーフ板の持ち主になりすましていたずらをする。
+成りすましたユーザの登録情報を変更したり、ユーザの権限で物品購入や送金など不正な操作をしたりする。
+クロスサイトスクリプティングと名前が似ているが全くの別種である。', 'https://minnano.ubsecure.jp/http-header-injection'),
+('テスト画像02', 'images/02.png', '大好物の貝に麻痺させる毒を注入し、動きをにぶらせ捕食する。
+からだが変色しているのは自分の毒にあてられているせいらしい。
+', 'https://ja.wikipedia.org/wiki/LDAP%E3%82%A4%E3%83%B3%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3'),
+('テスト画像03', 'images/03.png', 'お手製のCookieをみんなに配る心優しいゼイジャッキー。
+しかし、それは作られた仮面に過ぎなかった……。
+受け取ったCookieをずっと持ったままログインすると、ゼイジャッキーがユーザになりすまして権限を悪用してしまう。
+なりすまされたユーザは登録情報を変更されてしまったり、ユーザの権限で不正に操作されてしまったりという被害を受ける。', 'https://minnano.ubsecure.jp/os-command-injection'),
+('テスト画像04', 'images/04.png', '海賊風の眼帯はオシャレで着用。ユーザのセッションIDを強奪し、そのユーザになりすまして権限を悪用する。', 'https://minnano.ubsecure.jp/sql-injection'),
 
--- 2. productsテーブルへのテストデータ（charactersのid 1〜10に対応）
+('テスト画像05', 'images/05.png', 'とある悪の組織によって開発されたシャチ型ロボットゼイジャッキー。
+からだに備えた注射器型の魚雷でデータベースを破壊して、中の情報を大量に食い荒らすぞ！！', 'https://minnano.ubsecure.jp/session_fixation'),
+('テスト画像06', 'images/06.png', '嚙まれたら最後、牙から改行コードを注入し、HTTPヘッダを改ざん。
+アカウントの乗っ取りやユーザなりすまし、コンテンツ改ざん、意図しないリダイレクトなどの被害を与える。', 'https://minnano.ubsecure.jp/session_hijacking'),
+('テスト画像07', 'images/07.png', '数々のファイルシステムを攻略してきたトレジャーハンター。
+闇市場に流すため、隠された伝説のお宝を持ちカエル。', 'https://ja.wikipedia.org/wiki/XML%E5%A4%96%E9%83%A8%E5%AE%9F%E4%BD%93%E6%94%BB%E6%92%83'),
+('テスト画像08', 'images/08.png', 'とある悪の組織によって開発されたウバザメ型ロボットゼイジャッキー。
+吸い込まれたものは異空間に転送されるぞ！！
+
+', 'https://minnano.ubsecure.jp/cross-site-scripting'),
+('テスト画像09', 'images/09.png', '針のような鋭い舌で突き刺して情報を捕食する。
+希少な生き物のため現代ではめったにお目にかかれない。', 'https://minnano.ubsecure.jp/xpath-injection'),
+('テスト画像10', 'images/10.png', 'XMLの海に潜むアカエイのような姿をしたゼイジャッキー。
+不用意に釣り上げると、しっぽに潜ませた注射器で毒を注入してくる。険しいXMLの海で揉まれた傷がからだ中にある。', 'https://www.classmethod-security.jp/post/open-redirect'),
+('テスト画像11', 'images/11.png', '迷惑な文書を大量に送り付け嫌がらせをしたり、重要なデータをこっそり持ち帰ったりする。
+とある悪の組織の末端構成員たちで顔のマークは手書きらしい。', 'https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AB'),
+('テスト画像12', 'images/12.png', 'とある悪の組織によって開発されたムカデ型ロボットゼイジャッキー。
+からだを分割することができ、それぞれ別の攻撃方法を持っている。', 'https://e-words.jp/w/%E3%83%87%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA.html'),
+('URAさん', 'images/sato.png', '趣味は麻雀らしいです！すごく強いらしいです...！！！', 'https://ja.wikipedia.org/wiki/%E6%A1%9C%E4%BA%95%E7%AB%A0%E4%B8%80');
+
+-- 2. productsテーブルへのテストデータ（charactersのid 1〜13に対応）
 -- color: 0(青), 1(赤) / price: 100〜250 / is_ura: 1(URA), 0(通常)
 INSERT INTO products (character_id, color, price, is_ura) VALUES
-(1, 0, 120, 1),  -- ID 1: URA確定枠（青・120円）
-(2, 1, 130, 0),  -- ID 2: 通常枠（赤・130円）
-(3, 0, 150, 0),  -- ID 3: 通常枠（青・150円）
-(4, 1, 100, 0),  -- ID 4: 通常枠（赤・100円）
-(5, 0, 250, 0),  -- ID 5: 通常枠（青・250円）
-(6, 1, 200, 0),  -- ID 6: 通常枠（赤・200円）
-(7, 0, 180, 0),  -- ID 7: 通常枠（青・180円）
-(8, 1, 110, 0),  -- ID 8: 通常枠（赤・110円）
-(9, 0, 140, 0),  -- ID 9: 通常枠（青・140円）
-(10, 1, 220, 0); -- ID 10: 通常枠（赤・220円）
+(1, 0, 120, 1),  
+(2, 1, 130, 0),  
+(3, 0, 150, 0),  
+(4, 1, 100, 0),  
+(5, 0, 250, 0),  
+(6, 1, 200, 0),  
+(7, 0, 180, 0),  
+(8, 1, 110, 0),  
+(9, 0, 140, 0),  
+(10, 1, 220, 0), 
+(11, 0, 130, 0), 
+(12, 1, 140, 0), 
+(13, 0, 150, 0),
+(14, 0, 500, 0); 
