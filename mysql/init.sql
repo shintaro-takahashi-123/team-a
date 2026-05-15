@@ -31,20 +31,39 @@ CREATE TABLE products (
 
 -- 1. charactersテーブルへのテストデータ（13件）
 INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
-('テスト画像00', 'images/000.png', 'images/000.png', 'https://example.com/sample'),
-('テスト画像01', 'images/01.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像02', 'images/02.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像03', 'images/03.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像04', 'images/04.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像05', 'images/05.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像06', 'images/06.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像07', 'images/07.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像08', 'images/08.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像09', 'images/09.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像10', 'images/10.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像11', 'images/11.png', 'sample.mp3', 'https://example.com/sample'),
-('テスト画像12', 'images/12.png', 'sample.mp3', 'https://example.com/sample'),
-('sato', 'images/sato.png', 'sample.mp3', 'https://example.com/sample');
+('テスト画像00', 'images/000.png', 'images/000.pnカニのような姿をしたゼイジャッキー。
+WEBサイトの脆弱性の代表ともいえる、クロスサイトスクリプティング脆弱性を生み出す。
+正規のサイトの改ざんにより情報を騙しとったり、他のユーザになりすますために罠を仕掛けたりする。', 'https://example.com/sample'),
+('テスト画像01', 'images/01.png', 'どこからともなく風に乗って現れてサーファーの板をのっとり、狙った場所でサーフ板の持ち主になりすましていたずらをする。
+成りすましたユーザの登録情報を変更したり、ユーザの権限で物品購入や送金など不正な操作をしたりする。
+クロスサイトスクリプティングと名前が似ているが全くの別種である。', 'https://example.com/sample'),
+('テスト画像02', 'images/02.png', '大好物の貝に麻痺させる毒を注入し、動きをにぶらせ捕食する。
+からだが変色しているのは自分の毒にあてられているせいらしい。
+', 'https://example.com/sample'),
+('テスト画像03', 'images/03.png', 'お手製のCookieをみんなに配る心優しいゼイジャッキー。
+しかし、それは作られた仮面に過ぎなかった……。
+受け取ったCookieをずっと持ったままログインすると、ゼイジャッキーがユーザになりすまして権限を悪用してしまう。
+なりすまされたユーザは登録情報を変更されてしまったり、ユーザの権限で不正に操作されてしまったりという被害を受ける。', 'https://example.com/sample'),
+('テスト画像04', 'images/04.png', '海賊風の眼帯はオシャレで着用。ユーザのセッションIDを強奪し、そのユーザになりすまして権限を悪用する。', 'https://example.com/sample'),
+('テスト画像05', 'images/05.png', 'とある悪の組織によって開発されたシャチ型ロボットゼイジャッキー。
+からだに備えた注射器型の魚雷でデータベースを破壊して、中の情報を大量に食い荒らすぞ！！', 'https://example.com/sample'),
+('テスト画像06', 'images/06.png', '嚙まれたら最後、牙から改行コードを注入し、HTTPヘッダを改ざん。
+アカウントの乗っ取りやユーザなりすまし、コンテンツ改ざん、意図しないリダイレクトなどの被害を与える。', 'https://example.com/sample'),
+('テスト画像07', 'images/07.png', '数々のファイルシステムを攻略してきたトレジャーハンター。
+闇市場に流すため、隠された伝説のお宝を持ちカエル。', 'https://example.com/sample'),
+('テスト画像08', 'images/08.png', 'とある悪の組織によって開発されたウバザメ型ロボットゼイジャッキー。
+吸い込まれたものは異空間に転送されるぞ！！
+
+', 'https://example.com/sample'),
+('テスト画像09', 'images/09.png', '針のような鋭い舌で突き刺して情報を捕食する。
+希少な生き物のため現代ではめったにお目にかかれない。', 'https://example.com/sample'),
+('テスト画像10', 'images/10.png', 'XMLの海に潜むアカエイのような姿をしたゼイジャッキー。
+不用意に釣り上げると、しっぽに潜ませた注射器で毒を注入してくる。険しいXMLの海で揉まれた傷がからだ中にある。', 'https://example.com/sample'),
+('テスト画像11', 'images/11.png', '迷惑な文書を大量に送り付け嫌がらせをしたり、重要なデータをこっそり持ち帰ったりする。
+とある悪の組織の末端構成員たちで顔のマークは手書きらしい。', 'https://example.com/sample'),
+('テスト画像12', 'images/12.png', 'とある悪の組織によって開発されたムカデ型ロボットゼイジャッキー。
+からだを分割することができ、それぞれ別の攻撃方法を持っている。', 'https://example.com/sample'),
+('URAさん', 'images/sato.png', '趣味は麻雀らしいです！すごく強いらしいです...！！！', 'https://ja.wikipedia.org/wiki/%E6%A1%9C%E4%BA%95%E7%AB%A0%E4%B8%80');
 
 -- 2. productsテーブルへのテストデータ（charactersのid 1〜13に対応）
 -- color: 0(青), 1(赤) / price: 100〜250 / is_ura: 1(URA), 0(通常)
