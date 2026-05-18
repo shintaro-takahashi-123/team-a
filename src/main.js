@@ -65,7 +65,6 @@ function updateProductButtons() {
     });
 }
 
-// 購入処理（APIへ通信）
 async function purchaseProduct(productId, price, colorClass) {
     try {
         const response = await fetch('api_purchase.php', {
@@ -86,16 +85,19 @@ async function purchaseProduct(productId, price, colorClass) {
             const dispenser = document.querySelector('.dispenser');
             const vendedItem = document.getElementById('vended-item');
 
-            // 【演出1】取り出し口までカメラをスクロールさせる
-            viewport.scrollTo({
-                top: dispenser.offsetTop - 100, // 取り出し口が良い位置に来るよう調整
-                behavior: 'smooth'
-            });
+            // 【重要】ここでDBから返ってきた確実なデータを使ってURA判定をする
+            const isSecret = (result.data.is_ura == 1);
+
+            viewport.scrollTo({ top: dispenser.offsetTop - 100, behavior: 'smooth' });
 
             // 【演出2】スクロールが終わる頃（800ミリ秒後）に商品を落とす
             setTimeout(() => {
-                // 買った色（赤or青）をセットして、落下アニメーションを付与
-                vendedItem.className = `vended-item ${colorClass} drop-anim`;
+                // 判定結果を使ってクラスを付与
+                if (isSecret) {
+                    vendedItem.className = 'vended-item item-ura drop-anim';
+                } else {
+                    vendedItem.className = `vended-item ${colorClass} drop-anim`;
+                }
 
                 // 【演出3】落ちてから少し間を置いて（1200ミリ秒後）、ポップアップ表示
                 setTimeout(() => {

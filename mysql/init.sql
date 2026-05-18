@@ -78,10 +78,11 @@ INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
 不用意に釣り上げると、しっぽに潜ませた注射器で毒を注入してくる。険しいXMLの海で揉まれた傷がからだ中にある。', 
 'https://minnano.ubsecure.jp/xpath-injection'),
 
-('テスト画像09', 'images/09.png', 
-'針のような鋭い舌で突き刺して情報を捕食する。
-希少な生き物のため現代ではめったにお目にかかれない。', 
-'https://minnano.ubsecure.jp/xpath-injection'),
+('クロスサイトスクリプティング', 'images/09.png', 
+'カニのような姿をしたゼイジャッキー。
+WEBサイトの脆弱性の代表ともいえる、クロスサイトスクリプティング脆弱性を生み出す。
+正規のサイトの改ざんにより情報を騙しとったり、他のユーザになりすますために罠を仕掛けたりする。', 
+'https://minnano.ubsecure.jp/cross-site-scripting'),
 
 ('オープンリダイレクト', 'images/10.png', 
 'とある悪の組織によって開発されたウバザメ型ロボットゼイジャッキー。
@@ -105,7 +106,7 @@ INSERT INTO characters (name, image_path, audio_path, profile_link) VALUES
 -- 2. productsテーブルへのテストデータ（charactersのid 1〜13に対応）
 -- color: 0(青), 1(赤) / price: 100〜250 / is_ura: 1(URA), 0(通常)
 INSERT INTO products (character_id, color, price, is_ura) VALUES
-(1, 0, 120, 1),  
+(1, 0, 120, 0),  
 (2, 1, 130, 0),  
 (3, 0, 150, 0),  
 (4, 1, 100, 0),  
@@ -118,4 +119,4 @@ INSERT INTO products (character_id, color, price, is_ura) VALUES
 (11, 0, 130, 0), 
 (12, 1, 140, 0), 
 (13, 0, 150, 0),
-(14, 0, 500, 0); 
+(14, 0, 500, 1); 

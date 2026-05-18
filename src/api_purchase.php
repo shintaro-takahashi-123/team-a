@@ -13,8 +13,9 @@ if (!$productId) {
 }
 
 try {
+// 変更箇所： SELECT句に p.is_ura, を追加しました
     $sql = "
-        SELECT p.price, c.name, c.image_path, c.audio_path, c.profile_link 
+        SELECT p.price, p.is_ura, c.name, c.image_path, c.audio_path, c.profile_link 
         FROM products p 
         JOIN characters c ON p.character_id = c.id 
         WHERE p.id = :id

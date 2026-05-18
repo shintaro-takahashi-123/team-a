@@ -484,6 +484,21 @@
     animation: dropBounce 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
+.vended-item.item-ura {
+    background-image: url('../images/bottle_ura_1.jpg'); /* 用意した画像のパス */
+    background-size: cover;
+    background-position: center;
+    background-color: transparent; /* グラデーションを無効化 */
+    box-shadow: none; /* ボトルの形に合わせる場合は影を消すのもアリです */
+    border-radius: 4px; 
+
+    width: 70px;
+    height: 160px;
+
+    /* ↓↓↓ ここを追加：回転してズレた中心を上に引き上げる ↓↓↓ */
+    margin-top: -50px;
+}
+
 /* 落下＋ちょっとバウンドするキーフレーム */
 @keyframes dropBounce {
     0%   { top: -100px; }
